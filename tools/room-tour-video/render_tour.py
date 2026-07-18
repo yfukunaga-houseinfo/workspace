@@ -1,6 +1,15 @@
 #!/usr/bin/env python3
+# /// script
+# requires-python = ">=3.9"
+# dependencies = ["imageio-ffmpeg", "pillow", "numpy"]
+# ///
 """
 Room-tour video renderer (Ken Burns + dissolve + 明朝テロップ + CTA).
+
+Run with uv (auto-installs deps from the inline block above):
+  uv run scripts/render_tour.py --aspect 9x16 --out out/room_9x16.mp4 --config story.json
+Or with plain Python after `pip install imageio-ffmpeg pillow numpy`:
+  python3 scripts/render_tour.py --aspect 9x16 --out out/room_9x16.mp4 --config story.json
 
 Two ways to drive it:
   A) Edit the built-in TITLE / STORY below (quick, one-off).

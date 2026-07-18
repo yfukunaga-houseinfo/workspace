@@ -15,7 +15,12 @@
 
 ## セットアップ
 
+`render_tour.py` は PEP 723 で依存を内包しているので、**uv があれば個別インストール不要**（`uv run` が自動解決）。
+
 ```bash
+# 推奨（uv）
+uv run render_tour.py --aspect 9x16 --out out/x.mp4 --preview
+# 代替（pip）
 pip install imageio-ffmpeg pillow numpy
 ```
 

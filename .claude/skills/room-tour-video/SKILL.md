@@ -22,7 +22,12 @@ description: >-
 - フォント（明朝 Noto Serif JP）は同梱。`imageio-ffmpeg` が ffmpeg を同梱するのでシステムに ffmpeg 不要。
 
 ## 前提セットアップ
+スクリプトは PEP 723 で依存を内包しているので、**uv があれば個別インストール不要**。`uv run` が
+その場で `imageio-ffmpeg`（ffmpeg同梱）・`pillow`・`numpy` を用意する。uv が無ければ pip でも可。
 ```bash
+# 推奨（uv・依存自動解決）
+uv run scripts/render_tour.py --aspect 9x16 --out out/x.mp4 --preview
+# 代替（pip）
 pip install imageio-ffmpeg pillow numpy
 ```
 スクリプトは `scripts/render_tour.py`、フォントは `assets/fonts/`（自動解決）。
@@ -50,16 +55,17 @@ pip install imageio-ffmpeg pillow numpy
 ### 4. 書き出し（縦をメイン＋横も）
 ```bash
 cd <作業ディレクトリ>   # story.json と photos/ がある場所
-python3 <skill>/scripts/render_tour.py --aspect 9x16 --out out/<room>_9x16.mp4 --config story.json
-python3 <skill>/scripts/render_tour.py --aspect 16x9 --out out/<room>_16x9.mp4 --config story.json
+uv run <skill>/scripts/render_tour.py --aspect 9x16 --out out/<room>_9x16.mp4 --config story.json
+uv run <skill>/scripts/render_tour.py --aspect 16x9 --out out/<room>_16x9.mp4 --config story.json
 ```
+（uv が無ければ `python3 <skill>/scripts/render_tour.py …` でも可。事前に `pip install imageio-ffmpeg pillow numpy`。）
 写真が未取得でも `--preview` を付ければ、サンプル背景で**動き・テロップ・テンポだけ先に確認**できる（承認取り用）。
 
 ### 5. 検証（必ず目視）
 - 尺・解像度: ffmpeg で `Duration` と `Stream`（1080×1920 / 1920×1080）を確認。
 - テロップ: 代表フレームを1枚書き出して**見切れ・可読性・破綻**をチェック。
   ```bash
-  FF=$(python3 -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
+  FF=$(uv run python -c "import imageio_ffmpeg;print(imageio_ffmpeg.get_ffmpeg_exe())")
   "$FF" -i out/<room>_9x16.mp4 2>&1 | grep -E "Duration|Stream"
   "$FF" -y -ss 1.5 -i out/<room>_9x16.mp4 -frames:v 1 out/_check.png
   ```
